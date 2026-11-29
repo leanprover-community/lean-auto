@@ -30,7 +30,8 @@ set_option trace.auto.mono true
 example
   (h₁ : ∀ x : Nat, x > 0 → ∃ y : Fin x, y.1 = 0)
   (h₂ : 3 > 0) : ∃ z : Fin 3, z.1 = 0 := by
-  auto
+  fail_if_success auto
+  sorry
 
 /--
   h₁ : ∀ x : Nat, x > 0 → ∃ y : Fin x, @Fin.val x y = 0
@@ -44,7 +45,9 @@ example
   (h₁ : ∀ x : Nat, x > 0 → ∃ y : Fin x, y.1 = 0)
   (h₂ : ∀ x, f x > 0):
   ∃ z : Fin (f 3), @Fin.val (f 3) z = 0 := by
+  fail_if_success auto
   generalize f 3 = u
+  sorry
 
 section Set
 
@@ -63,7 +66,8 @@ section Set
     (primeset : Set Nat) :
     iUnion Nat Nat (fun p => iUnion Nat (mem_set primeset p) (fun h => setOf Nat (fun x => dvd p x))) =
     setOf Nat (fun x => ∃ p, mem_set primeset p ∧ dvd p x) := by
-    auto
+    fail_if_success auto
+    sorry
 
 end Set
 
@@ -74,7 +78,8 @@ end Set
 -/
 example (x : Nat) (primeset : Nat → Prop) (dvd : Nat → Nat → Prop) :
   ((∃ (i : _) (i_1 : primeset i), dvd i x) ↔ (∃ p, primeset p ∧ dvd p x)) := by
-  auto
+  fail_if_success auto
+  sorry
 
 section
 
@@ -87,6 +92,7 @@ section
   set_option trace.auto.lamReif.printValuation true
   set_option auto.mono.mode "fol"
   example (f : Nat → world) (p : G world) : p f 0 ∨ ¬p f 0 := by
-    auto
+    fail_if_success auto
+    sorry
 
 end

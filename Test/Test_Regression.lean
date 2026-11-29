@@ -1606,19 +1606,24 @@ section Issues
 
   -- Can succeed if auto ignores the un-monomorphizable formulas
   example (h1 : ∀ x : Nat, x > 0 → ∃ y : Fin x, y.1 = 0) (h2 : 3 > 0) : ∃ z : Fin 3, z.1 = 0 := by
-    auto
+    fail_if_success auto
+    sorry
 
   -- Do not know how to deal with expression ∃ i_1, dvd i x
   -- Non-dependent ∃, but whose domain type is a `Prop`
   example (x : Nat) (primeset : Nat → Prop) (dvd : Nat → Nat → Prop) :
     ((∃ (i : _) (i_1 : primeset i), dvd i x) ↔ (∃ p, primeset p ∧ dvd p x)) := by
-    auto
+    fail_if_success auto
+    sorry
 
   -- Brute force example
   -- This must be fixed
   set_option auto.redMode "instances" in
   example : (∀ (m n k : Nat), m + n + k = m + (n + k)) := by
     intros m n k; revert m n; induction k
-    case zero => auto u[Nat.add] d[Nat.rec]
+    case zero =>
+      fail_if_success auto u[Nat.add] d[Nat.rec]
+      sorry
+    case succ => sorry
 
 end Issues

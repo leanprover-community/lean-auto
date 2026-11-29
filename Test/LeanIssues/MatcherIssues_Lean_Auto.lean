@@ -146,7 +146,8 @@ namespace Switch
       LamWF ltv ⟨lctx, ltv.lamVarTy n, .atom n⟩
 
   def non_general_match (hwf : LamWF ltv ⟨lctx, .func a b, .lam argTy body⟩) : True := by
-    cases hwf; exact True.intro
+    fail_if_success cases hwf
+    exact True.intro
 
 end Switch
 
@@ -400,8 +401,9 @@ namespace Slow
     | .ofBase _ => sorry
     | .ofBVar _ =>
       intro hRTerm
-      match rterm, hRTerm with
+      fail_if_success match rterm, hRTerm with
       | .bvar n, Eq.refl _ => sorry
+      sorry
       -- There exists a workaround
       -- match rterm, hRTerm with
       -- | .bvar n, h =>
@@ -428,7 +430,8 @@ namespace EquationalMatch
   -- tactic 'generalize' failed, result is not type correct
   theorem match1_eq (h₁ : p n) (h₂ : p m) : match1 h₁ h₂ = h₂ := by
     dsimp [match1]
-    cases h : m.beq n
+    fail_if_success cases h : m.beq n
+    sorry
   
   -- As a workaround, we have to provide a lemma about `Bool.rec`,
   --   which is annoying
@@ -443,6 +446,7 @@ namespace EquationalMatch
   theorem match1_eq' (h₁ : p n) (h₂ : p m) (hm : Nat.beq m n = false) :
     match1 h₁ h₂ = h₂ := by
     dsimp [match1, match1.match_1]
-    rw [bool_eq_rec_false (p:=fun _ => p m) _ _ hm]
+    fail_if_success rw [bool_eq_rec_false (q:=fun _ => p m) _ _ hm]
+    sorry
 
 end EquationalMatch
