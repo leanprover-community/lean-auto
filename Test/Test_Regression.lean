@@ -9,6 +9,7 @@ set_option trace.auto.tptp.result true
 set_option trace.auto.smt.printCommands true
 set_option trace.auto.smt.result true
 set_option auto.smt.solver.name "z3"
+set_option auto.smt.timeout 60 -- Some BV tests timeout occasionally
 
 set_option auto.tptp true
 set_option trace.auto.tptp.printProof true
