@@ -9,6 +9,28 @@ permissions:
 name: ci
 
 jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Install elan
+        run: |
+          curl -sSfLO https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      # z3 5.4.1 times out on some BitVec tests, 5.1.0 does not
+      - name: Install SMT solvers
+        run: |
+          curl -sSfLo z3.zip https://github.com/Z3Prover/z3/releases/download/z3-5.1.0/z3-5.1.0-x64-glibc-2.39.zip
+          curl -sSfLo cvc5.zip https://github.com/cvc5/cvc5/releases/download/cvc5-1.4.0/cvc5-Linux-x86_64-static.zip
+          unzip -q z3.zip -d $HOME/solvers && unzip -q cvc5.zip -d $HOME/solvers
+          echo "$HOME/solvers/z3-5.1.0-x64-glibc-2.39/bin" >> $GITHUB_PATH
+          echo "$HOME/solvers/cvc5-Linux-x86_64-static/bin" >> $GITHUB_PATH
+
+      - run: lake test
+
   build:
     name: ${{ matrix.name }}
     if: github.ref_type == 'tag'

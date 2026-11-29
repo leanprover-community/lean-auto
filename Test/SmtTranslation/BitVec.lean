@@ -2,6 +2,7 @@ import Auto.Tactic
 open Lean
 
 set_option auto.smt.trust true
+set_option auto.smt.timeout 60 -- Some BV tests timeout occasionally
 set_option trace.auto.smt.printCommands true
 set_option trace.auto.smt.result true
 

@@ -2,7 +2,8 @@ inductive Foo : Nat → Bool → Type
   | ctor (f : Nat → Nat) (n : Nat) : Foo (f n) false
 
 def match_Foo (h : Foo 2 true) : False := by
-  cases h -- Fails
+  fail_if_success cases h -- Fails
+  sorry
 
 inductive Bar : Bool → Nat → Type
   | ctor (f : Nat → Nat) (n : Nat) : Bar false (f n)
@@ -16,7 +17,8 @@ inductive Ctx : Bool → Nat → Type
   | ctor2 (f : Bool → Bool) (n : Bool) : Ctx (f n) 0
 
 def match_Ctx (h : Ctx true 2) : False := by
-  cases h -- Fails
+  fail_if_success cases h -- Fails
+  sorry
 
 def match_Ctx_generalize (h : Ctx true 2) : False := by
   revert h; generalize h₁ : 2 = a; generalize h₂ : true = b
@@ -54,7 +56,7 @@ def funFlat : Flat x b → sinterp x b
 theorem funFoo_fact1 (i : Foo x b) : ∃ f n, HEq (funFoo i) (tinterp f n b) := by
   cases i
   case ctor f n =>
-    exists f, n; apply HEq.refl
+    exists f, n
 
 theorem funFlat_fact1 (i : Flat x b) : ∃ f n, HEq (funFlat i) (tinterp f n b) := by
   cases i

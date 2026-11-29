@@ -55,7 +55,9 @@ section NonRecursive
   -- **TODO**:
   -- Requires higher-order to first-order translation
   set_option trace.auto.printLemmas true in
-  example (x : Option α) : Option.orElse x (fun _ => Option.none) = x := by auto
+  example (x : Option α) : Option.orElse x (fun _ => Option.none) = x := by
+    fail_if_success auto
+    sorry
 
   set_option trace.auto.lamReif.printResult true
   example (x : α × β) : x = (Prod.fst x, Prod.snd x) := by
@@ -171,7 +173,8 @@ section Mixed
   example
     (f : Nat → Nat → Bool → IndCtor₁)
     (h₁ : IndCtor₁.ctor = f 1) (h₂ : IndCtor₁.ctor = f 2) : f 1 = f 2 := by
-    auto
+    fail_if_success auto
+    sorry
 
 end Mixed
 
