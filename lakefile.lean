@@ -76,3 +76,9 @@ lean_lib «Auto» {
   -/
   extraDepTargets := #[``zipperpositionAutoDownload]
 }
+
+@[test_driver]
+lean_lib AutoTest where
+  srcDir := "."
+  precompileModules := false
+  globs := #[.submodules `Test, .one `Doc.LamPULift]
